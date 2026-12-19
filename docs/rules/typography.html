@@ -312,6 +312,9 @@ otherwise. Example, 16px base × <strong>1.250</strong>: <code>16 → 20 → 25 
 <li><strong>Responsive:</strong> a large scale that fits desktop can wrap on mobile; drop to a smaller
   ratio at narrow widths.</li>
 <li>Only create a step you use, every unused text style is noise.</li>
+<li><strong>About three sizes per screen.</strong> Body, a heading, and a small meta size cover most views;
+  a fourth is fine for a large metric. Five or more sizes on one screen blur the order the eye
+  should follow. Rank the rest with weight and color.</li>
 </ul>
       <div class="demo" id="demo-typography-scale">
         <div class="demo-inner">
@@ -330,6 +333,10 @@ otherwise. Example, 16px base × <strong>1.250</strong>: <code>16 → 20 → 25 
   heading and turns illegible at body size. Reserve thin for display; keep body regular/medium.</li>
 <li>Prefer familiar system fonts when brand allows, they're instantly legible and free of
   font-loading cost. Define sizes and weights once as <a href="design-systems.html">tokens</a>.</li>
+<li><strong>Bold is scarce.</strong> Bold a few words, never a whole paragraph. When everything is bold, the
+  emphasis cancels out.</li>
+<li><strong>Emphasize with weight, not italic, in sans-serif UI.</strong> Italic is weak in most sans faces;
+  keep it for titles, terms, and captions.</li>
 </ul>
 <h2>Alignment &amp; spacing details</h2>
 <ul>
@@ -340,6 +347,11 @@ otherwise. Example, 16px base × <strong>1.250</strong>: <code>16 → 20 → 25 
 <li><strong>Decrease letter-spacing as text gets larger.</strong> "Text type" faces have wide spacing for
   small sizes; large headings look tighter and better with slightly negative tracking.
   (Display faces already run tight, leave them.)</li>
+<li><strong>Align mixed sizes on the baseline.</strong> A large number next to a small unit, or a heading
+  beside a small link, reads as misaligned when centered vertically. Use
+  <code>align-items: baseline</code> in flex rows.</li>
+<li><strong>Balance headings, avoid orphans in paragraphs.</strong> <code>text-wrap: balance</code> on headings stops a
+  lone word on the last line; <code>text-wrap: pretty</code> does the same for short paragraphs.</li>
 <li><strong>Text on photos must stay legible:</strong> add a dark linear-gradient scrim (e.g. darkest tint
   at ~90% opacity fading to 0 halfway up) or a semi-transparent overlay, plus a text shadow,
   so the text clears WCAG against the <em>worst</em> pixel behind it (see <a href="contrast.html">contrast.md</a>).</li>
@@ -378,7 +390,10 @@ typeface and hierarchy remain intact. Pair this with the shared layout rails in
 <li>Meet <strong>WCAG contrast</strong> for every size you use; smaller type needs stricter pairing.</li>
 <li>Respect <strong>user font scaling</strong> (browser zoom, iOS Dynamic Type, Android font size). Avoid px-locked layouts that clip when text grows.</li>
 <li><strong><code>prefers-reduced-motion</code>:</strong> unrelated to size, but don't solve readability with motion.</li>
-<li><strong>Line height:</strong> body ~<strong>1.5–1.6</strong>; tight center-aligned headlines ~<strong>1.1–1.2</strong> with fewer lines.</li>
+<li><strong>Line height:</strong> body ~<strong>1.5</strong> (1.4 is fine in dense product UI, up to 1.6 for long reading
+  at wide measures); headlines ~<strong>1.1–1.2</strong>. Use a line height below 1.2 only on text that never
+  wraps past two lines. Print-oriented guides recommend tighter body leading; screen UI at
+  14–18px reads better at the values above.</li>
 </ul>
 <h2>Common mistakes</h2>
 <div class="table-wrap"><table>

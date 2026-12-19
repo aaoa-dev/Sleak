@@ -27,6 +27,7 @@ See [concentric-radius.md](references/concentric-radius.md), [section-eyebrows.m
 - [ ] At most 1–2 full-saturation accent focal points per view; secondary actions neutral/outline
 - [ ] Opacity tints used sparingly and only where they support the primary action path
 - [ ] Primary task obvious in ~3 seconds; no competing equally loud accent CTAs
+- [ ] Consent, privacy, and cancel choices give no option the accent; Accept and Decline share one weight
 
 ## Typography
 
@@ -41,6 +42,8 @@ See [references/typography.md](references/typography.md).
 - [ ] Type uses `rem` / semantic scales so user zoom and platform text settings still work
 - [ ] Comparable quantities share an end edge and use tabular lining figures; numeric headers match their column alignment
 - [ ] Numeric identifiers stay start-aligned unless their magnitude is actually being compared
+- [ ] About three text sizes per screen (a fourth for a key metric); bold limited to short spans
+- [ ] Mixed sizes on one line align on the baseline; headings use `text-wrap: balance`
 
 ## Contrast
 
@@ -67,6 +70,9 @@ See [references/layout-spacing.md](references/layout-spacing.md).
 - [ ] List/table row separators inset within their container when lines are used
 - [ ] Equivalent content in repeated cards, rows, forms, and panels shares stable start/end rails
 - [ ] Wrapped or variable content does not unpredictably move the next key value, status, or action
+- [ ] Headings have more space above than below, so each attaches to the content it introduces
+- [ ] No walls of `Label: value` rows; labels the format already explains are dropped
+- [ ] Dashboards mute labels and lead with values; spec lists keep labels at full weight
 
 ## Color
 
@@ -78,6 +84,8 @@ See [references/color.md](references/color.md).
 - [ ] True achromatic black/gray (`saturation = 0`) used only when intentionally neutral
 - [ ] Default library gray scales retinted or replaced to match accent hue
 - [ ] Contrast re-checked after hue alignment
+- [ ] `color-scheme` declared in the `<head>`; native controls match the active theme
+- [ ] Theme resolved before first paint; no flash of the wrong theme on reload
 
 ## Components
 
@@ -92,6 +100,11 @@ See [references/components.md](references/components.md).
 - [ ] Icon+text buttons use **uneven** horizontal padding, icon side ≈ half the text side
 - [ ] Icon-only buttons are square (equal padding all sides); text-only buttons are symmetric
 - [ ] Full-width / fill buttons center their content with symmetric padding
+- [ ] Switches apply immediately; choices that wait for Save use checkboxes
+- [ ] Toggle buttons name the next action; labels that open a further dialog end in "…"
+- [ ] No essential info or error lives only in a tooltip; tooltips open on focus and close on Esc
+- [ ] Controls a role can never use are hidden; disabled controls say why and how to unlock
+- [ ] Copy buttons confirm only after the clipboard write succeeds, and announce the result
 
 ## Motion
 
@@ -102,6 +115,7 @@ See [references/motion.md](references/motion.md).
 - [ ] At most 1–2 expressive springs or bouncy hovers per view; not on every card
 - [ ] Motion recipes vary by role, not the same spring/duration copied everywhere
 - [ ] UI durations under 300ms; ease-out on enter/exit (never ease-in on UI)
+- [ ] Exits run faster than their matching entrances
 - [ ] No `transition: all`; animate `transform` and `opacity` only
 - [ ] Stagger only on infrequent entrances (onboarding, first view), not every section
 - [ ] State changes visible without motion (color/icon/label); `prefers-reduced-motion` handled
@@ -130,6 +144,8 @@ See [references/accessibility.md](references/accessibility.md). Contrast is cove
 - [ ] Every interactive control has an accessible name (icon buttons get `aria-label`; inputs have real `<label>`)
 - [ ] Meaningful images have `alt`; decorative images use `alt=""`
 - [ ] Visible `:focus-visible` indicator on all focusable elements (no bare `outline: none`)
+- [ ] Selected and focused states look different; an item that is both shows both
+- [ ] Controls and focus rings stay visible in forced-colors mode (transparent borders/outlines)
 - [ ] Fully keyboard-operable: logical tab order, no traps, custom widgets handle Esc/arrows/Enter
 - [ ] Interactive uses native elements (`<button>`, `<a>`, `<input>`) rather than `div` + `onClick`
 - [ ] Desktop pointer targets are ≥24×24px; touch/coarse-pointer targets aim for ≥44×44px with spacing to avoid mis-taps
@@ -141,6 +157,8 @@ See [references/accessibility.md](references/accessibility.md). Contrast is cove
 See [references/ux.md](references/ux.md).
 
 - [ ] Loading, empty, and error states designed, not just the populated state
+- [ ] Loaders wait ~300ms before appearing and hold ≥500ms once shown (shared tokens)
+- [ ] Validation: format on leave, required on submit, live re-check once a field shows an error
 - [ ] Destructive/irreversible actions confirm or offer undo; confirm button names the action
 - [ ] Actions are `<button>`, navigation is `<a href>`, submits live in a `<form>`
 - [ ] No dead zones: checkbox/radio labels clickable, full card/row surface interactive

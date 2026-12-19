@@ -48,7 +48,9 @@
 <h3>1. Design every state, not just the full one</h3>
 <p>A view has more states than "populated."</p>
 <ul>
-<li><strong>Loading</strong>: skeleton or spinner; don't jump from blank to full.</li>
+<li><strong>Loading</strong>: skeleton or spinner; don't jump from blank to full. Delay the loader ~300ms so
+  fast responses show nothing, and once it appears, hold it for at least ~500ms so it never
+  flashes. Store both values as shared tokens, not per-component guesses.</li>
 <li><strong>Empty</strong>: explain what goes here and offer the first action, not a bare "No data".</li>
 <li><strong>Error</strong>: say what failed and what to do; keep the user's input.</li>
 <li><strong>Partial / offline</strong>: degrade gracefully.</li>
@@ -109,7 +111,7 @@
 <ul>
 <li>Input <code>font-size ≥ 16px</code> on mobile web (smaller triggers iOS auto-zoom on focus).</li>
 <li>Correct <code>type</code>/<code>inputmode</code>/<code>autocomplete</code> so the right keyboard and autofill appear.</li>
-<li>Validate on blur/submit, not on every keystroke; show errors inline next to the field.</li>
+<li>Validate late, clear early (see <a href="#forms">Forms</a>); show errors inline next to the field.</li>
 <li>Support expected shortcuts (e.g. <strong>Cmd/Ctrl+Enter</strong> to submit a textarea).</li>
 </ul>
       <div class="demo" id="demo-ux-form">
@@ -148,7 +150,7 @@
 <li><strong>Minimal ≠ simple.</strong> Don't strip labels or critical information for a clean look, a vague
   minimal screen is harder to use, not simpler.</li>
 </ul>
-<h2>Forms</h2>
+<h2 id="forms">Forms</h2>
 <p>Forms are where UX is won or lost. The concrete rules:</p>
 <ul>
 <li><strong>Single-column, stacked layout.</strong> Multi-column forms break the reading flow and get
@@ -163,9 +165,19 @@
 <li><strong>Right input for the choice:</strong> checkboxes for multi-select, radios for one-of-few (≲6–10),
   a select/autocomplete for long lists, a stepper for small numeric changes. Stack options
   vertically to avoid mis-clicks.</li>
-<li><strong>Validate on submit, not on every keystroke.</strong> Live per-character errors are jarring.
-  Exceptions where inline <em>is</em> right: password-complexity, character-count limits, and
-  username-availability.</li>
+<li><strong>Validate late, clear early.</strong> Never flag a field on focus or while the user is still
+  typing it for the first time; early errors punish normal behavior.
+<ul>
+<li>Check format rules (email, date, postcode) when the user leaves the field.</li>
+<li>Check empty required fields on submit, not on blur. Tabbing through a form must not paint
+    it red.</li>
+<li>Once a field shows an error, re-check it on every keystroke and clear the error the moment
+    the value is valid. A stale error after the fix is worse than no error.</li>
+<li>Flag at once only input that can never become valid (letters in a digits-only code).</li>
+<li>Live guidance is right where the rule isn't obvious: password complexity, character-count
+    limits, and username availability.</li>
+</ul>
+</li>
 <li><strong>Errors:</strong> summary of links at the top (focus the field on click), messages <strong>above</strong> each
   field (the space below gets covered by autofill/keyboards), red <strong>plus an icon</strong>.</li>
 <li><strong>Long forms → steps</strong> with a progress indicator, one bounded action per step, and a

@@ -58,6 +58,9 @@
 <li>Never <code>outline: none</code> without a replacement.</li>
 <li>Focus ring clears <strong>3:1</strong> against both the component and the page (see <a href="contrast.html">contrast.md</a>).</li>
 <li>Prefer <code>:focus-visible</code> so pointer users don't get rings but keyboard users do.</li>
+<li><strong>Selected is not focused.</strong> Give the selected state (a fill or check) and the focus ring
+  separate looks. When an item is both, show both. Reusing one style for the two leaves keyboard
+  users unable to tell where they are from what they picked.</li>
 </ul>
 <h3>3. Full keyboard operability</h3>
 <p>Everything you can do with a mouse works from the keyboard.</p>
@@ -117,7 +120,14 @@
 <ul>
 <li><code>prefers-reduced-motion</code> honored (see <a href="motion.html">motion.md</a>).</li>
 <li>Layout survives 200% zoom and user font-size changes (use <code>rem</code>, not fixed <code>px</code> type).</li>
+<li><strong>Survive forced colors</strong> (Windows high contrast). Forced colors strip backgrounds and
+  box-shadows, so a control drawn only with a fill or a shadow-based focus ring disappears.
+  Give controls a <code>transparent</code> border or outline: invisible normally, painted in the system
+  color when forced colors are on.</li>
 </ul>
+<pre><code class="language-css">.btn { border: 1px solid transparent; }
+.btn:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 3px var(--focus); }
+</code></pre>
 <h2>Assistive technology &amp; standards</h2>
 <ul>
 <li><strong>Baseline: WCAG 2.1 level AA.</strong> A good, often legally-required floor. Aim to pass it for

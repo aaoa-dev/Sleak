@@ -148,7 +148,9 @@ if saturation = 0 → achromatic OK (#000, neutral gray)
   --color-black: hsl(0 0% 0%);
 }
 </code></pre>
-<p>Dark mode: same rule, elevated surfaces use accent hue with lower <code>l</code>, not a unrelated gray scale.</p>
+<p>Dark mode: same rule. Elevated surfaces keep the accent hue and get a <strong>higher</strong> <code>l</code> as they
+rise (see <a href="#elevation-governs-luminance">elevation governs luminance</a>), not an unrelated gray
+scale.</p>
 <h3>OKLCH</h3>
 <pre><code class="language-css">/* accent ~ oklch(0.55 0.18 250) → hue 250 */
 --color-bg: oklch(0.14 0.02 250);   /* h matches accent */
@@ -262,7 +264,7 @@ to the equivalent role in the other mode, keeping the palette's relationships in
 brightest <em>relative to its neighbours</em> in light mode stays the brightest <em>relative to its
 neighbours</em> in dark mode, the whole set slides down the luminance range together; it doesn't
 flip.</p>
-<h3>Elevation governs luminance</h3>
+<h3 id="elevation-governs-luminance">Elevation governs luminance</h3>
 <p>Surface luminance is driven by <strong>elevation</strong>, how close a surface sits to the user:</p>
 <ul>
 <li><strong>Surfaces closer to the user (higher elevation) have higher luminance.</strong></li>
@@ -274,9 +276,9 @@ flip.</p>
 <p>Model elevation as steps on one luminance ramp and reuse the same ramp in both modes:</p>
 <pre><code class="language-css">/* one ramp; each mode slides the same roles along it */
 :root { /* light */
-  --surface-0: hsl(var(--accent-h) 10% 99%);  /* base */
-  --surface-1: hsl(var(--accent-h) 10% 97%);  /* raised card */
-  --surface-2: hsl(var(--accent-h) 10% 95%);  /* menu / modal, closest to user */
+  --surface-0: hsl(var(--accent-h) 12% 96%);  /* base, darkest */
+  --surface-1: hsl(var(--accent-h) 10% 98.5%);/* raised card, lighter */
+  --surface-2: hsl(var(--accent-h) 0% 100%);  /* menu / modal, closest to user */
 }
 :root[data-theme=&quot;dark&quot;] { /* slid down the range, elevation still lifts luminance */
   --surface-0: hsl(var(--accent-h) 12% 9%);   /* base, darkest */
@@ -309,6 +311,31 @@ ratio in dark).</p>
 </tr>
 </tbody>
 </table></div>
+<h3>Make the browser paint the same theme</h3>
+<p>A hand-tuned dark palette still looks broken when the browser paints its own parts light.</p>
+<ul>
+<li><strong>Declare <code>color-scheme</code></strong> in the <code>&lt;head&gt;</code>, before any stylesheet, so native selects, date
+  pickers, scrollbars, and the page canvas follow the theme. Without it, a dark page ships white
+  scrollbars and a light date picker.</li>
+<li><strong>Resolve the theme before first paint.</strong> Read the saved choice or <code>prefers-color-scheme</code> in
+  a small inline script in the <code>&lt;head&gt;</code> and set the theme attribute there. Setting it after the
+  app loads flashes the wrong theme on every reload.</li>
+<li><strong>Follow the system theme by default.</strong> Add an in-app override only when users need one, and
+  remember it.</li>
+</ul>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;
+  &lt;script&gt;
+    const t = localStorage.getItem(&quot;theme&quot;) ??
+      (matchMedia(&quot;(prefers-color-scheme: dark)&quot;).matches ? &quot;dark&quot; : &quot;light&quot;);
+    document.documentElement.dataset.theme = t;
+    document.documentElement.style.colorScheme = t; /* native controls follow an override too */
+  &lt;/script&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/app.css&quot;&gt;
+&lt;/head&gt;
+</code></pre>
+<p><strong>Audit:</strong> reload in dark mode on a throttled network and look at the first frame. Any light
+flash, or a light native control in dark mode → <strong>Medium</strong>.</p>
 <h2>Common mistakes</h2>
 <div class="table-wrap"><table>
 <thead>

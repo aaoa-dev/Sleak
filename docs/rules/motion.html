@@ -251,6 +251,9 @@ transition</strong> over a hard cut.</p>
 </tbody>
 </table></div>
 <p><strong>UI stays under 300ms</strong> unless marketing/explanatory.</p>
+<p><strong>Exits run faster than entrances</strong>, roughly two thirds of the enter duration (e.g. 240ms
+in, 160ms out). The user asked for the element to appear and wants to see it arrive; a
+dismissed element should get out of the way.</p>
       <div class="demo" id="demo-motion">
         <div class="demo-inner">
           <div class="demo-head"><span class="lbl">Try it · Duration + easing within budget</span><span class="live"></span></div>
@@ -306,8 +309,9 @@ restraint gate, apply them only <em>after</em> an animation has earned its place
   missed. Sudden swaps get overlooked.</li>
 <li><strong>Follow-through, barely.</strong> A little spring overshoot adds life, but it should sit <strong>on the
   verge of being perceived</strong>, not a visible bounce. (Reinforces the low-<code>bounce</code> rule above.)</li>
-<li><strong>Ease-out on enter / gaining attention; ease-in on exit / leaving.</strong> (Matches the easing
-  table above.) ~100ms is the floor for a change to register at all.</li>
+<li><strong>Ease-out on enter and on exit.</strong> Some platform guides use ease-in for exits; Sleak does
+  not, because the slow start lands exactly when the user is watching (see the easing table
+  above). Make the exit faster instead. ~100ms is the floor for a change to register at all.</li>
 <li><strong>Keep one physical model (consistency).</strong> Motion should obey a single, consistent
   spatial/physical logic, the way type and colour do. Same-function, same-looking elements
   animate the <strong>same</strong> way; a control that springs back where its sibling doesn't (for no

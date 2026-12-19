@@ -145,6 +145,9 @@ otherwise. Example, 16px base × **1.250**: `16 → 20 → 25 → 31 → 39` (bo
 - **Responsive:** a large scale that fits desktop can wrap on mobile; drop to a smaller
   ratio at narrow widths.
 - Only create a step you use, every unused text style is noise.
+- **About three sizes per screen.** Body, a heading, and a small meta size cover most views;
+  a fourth is fine for a large metric. Five or more sizes on one screen blur the order the eye
+  should follow. Rank the rest with weight and color.
 
 ## Typeface & weight discipline
 
@@ -155,6 +158,10 @@ otherwise. Example, 16px base × **1.250**: `16 → 20 → 25 → 31 → 39` (bo
   heading and turns illegible at body size. Reserve thin for display; keep body regular/medium.
 - Prefer familiar system fonts when brand allows, they're instantly legible and free of
   font-loading cost. Define sizes and weights once as [tokens](design-systems.md).
+- **Bold is scarce.** Bold a few words, never a whole paragraph. When everything is bold, the
+  emphasis cancels out.
+- **Emphasize with weight, not italic, in sans-serif UI.** Italic is weak in most sans faces;
+  keep it for titles, terms, and captions.
 
 ## Alignment & spacing details
 - **Left-align** long body text (English reads L→R in an F-pattern). Centre only short
@@ -164,6 +171,11 @@ otherwise. Example, 16px base × **1.250**: `16 → 20 → 25 → 31 → 39` (bo
 - **Decrease letter-spacing as text gets larger.** "Text type" faces have wide spacing for
   small sizes; large headings look tighter and better with slightly negative tracking.
   (Display faces already run tight, leave them.)
+- **Align mixed sizes on the baseline.** A large number next to a small unit, or a heading
+  beside a small link, reads as misaligned when centered vertically. Use
+  `align-items: baseline` in flex rows.
+- **Balance headings, avoid orphans in paragraphs.** `text-wrap: balance` on headings stops a
+  lone word on the last line; `text-wrap: pretty` does the same for short paragraphs.
 - **Text on photos must stay legible:** add a dark linear-gradient scrim (e.g. darkest tint
   at ~90% opacity fading to 0 halfway up) or a semi-transparent overlay, plus a text shadow,
   so the text clears WCAG against the *worst* pixel behind it (see [contrast.md](contrast.md)).
@@ -198,7 +210,10 @@ typeface and hierarchy remain intact. Pair this with the shared layout rails in
 - Meet **WCAG contrast** for every size you use; smaller type needs stricter pairing.
 - Respect **user font scaling** (browser zoom, iOS Dynamic Type, Android font size). Avoid px-locked layouts that clip when text grows.
 - **`prefers-reduced-motion`:** unrelated to size, but don't solve readability with motion.
-- **Line height:** body ~**1.5–1.6**; tight center-aligned headlines ~**1.1–1.2** with fewer lines.
+- **Line height:** body ~**1.5** (1.4 is fine in dense product UI, up to 1.6 for long reading
+  at wide measures); headlines ~**1.1–1.2**. Use a line height below 1.2 only on text that never
+  wraps past two lines. Print-oriented guides recommend tighter body leading; screen UI at
+  14–18px reads better at the values above.
 
 ## Common mistakes
 

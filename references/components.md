@@ -146,7 +146,8 @@ rely on hue alone to tell them apart:
 - Don't make primary and secondary similar weight/contrast; the hierarchy should be obvious
   at a glance and to the colour-blind.
 - **Try to avoid disabled buttons**, they can look broken and give no path forward; prefer
-  validating on submit and explaining what's needed (see [ux.md](ux.md)).
+  validating on submit and explaining what's needed (see [ux.md](ux.md)). For controls gated
+  by role, see [hide or disable by permission](#hide-or-disable-by-permission).
 
 ### States: distinguishable, not noisy
 
@@ -172,6 +173,67 @@ measured shift in fill/elevation is enough. (Motion between states → [motion.m
   contrast** (medium neutral vs dark text). See the square-padding geometry below.
 - **Label = action verb + object.** Never "Click here" (users tap/keyboard too) or vague
   "Submit" when "Pay $49" is clearer (see [content-copy.md](content-copy.md)).
+
+## Controls promise what happens next
+
+Each control type makes a promise about its behavior. Pick the one whose promise matches what
+the code does.
+
+### Switch or checkbox
+
+- A **switch** applies its change immediately. It never waits for a Save button.
+- A **checkbox** collects a choice that a Save or Submit applies later.
+- Label a switch with the setting it controls ("Email notifications"), not its state
+  ("On"). The switch itself shows the state.
+
+### Toggle buttons name the next action
+
+A button that flips between two states shows the action a press will perform: **Pause** while
+playing, **Play** while paused. Mixing up "current state" and "next action" on the same control
+is a common source of mis-clicks. Expose the state to assistive tech with `aria-pressed` when the
+label stays the same.
+
+### An ellipsis means more input follows
+
+End a label with "…" when the control opens a dialog that asks for more before anything happens
+("Rename…", "Export…"). Leave it off when the action runs at once ("Duplicate"). The ellipsis
+also fits in-progress labels ("Saving…").
+
+### Tooltips add, they never carry
+
+- Never put essential information, an error, or the only label of a control in a tooltip.
+  Touch, keyboard, and magnifier users routinely miss tooltips.
+- Open on hover **and** on keyboard focus. Close on Escape.
+- Keep the tooltip open while the pointer moves onto it.
+- Delay only the first tooltip in a group; neighbors open instantly once one is showing.
+
+### Hide or disable by permission
+
+- **Hide** a control the user can never use in their role. A permanently disabled button looks
+  broken and adds noise.
+- **Disable** a control only when the user can make it available. Say why next to it, and how
+  to unlock it ("Ask an admin to enable exports").
+- Either way, the server enforces the permission. Hiding a button is not access control.
+
+### Copy buttons confirm only real success
+
+- Place the copy button next to the value it copies. Name what it copies in the accessible
+  name ("Copy install command").
+- Show "Copied" with a check for ~2 seconds, and only after the clipboard write resolves. A
+  "Copied" shown before the write succeeds lies when the write fails.
+- Announce the result to screen readers through a polite live region.
+- On failure, show an inline error and keep the value selectable so the user can copy by hand.
+
+### Audit
+
+| Signal | Severity |
+|--------|----------|
+| Switch that needs a Save button to take effect | **Medium** |
+| Essential info or error only in a tooltip | **High** |
+| Tooltip unreachable by keyboard focus | **High** |
+| Permanently disabled control with no reason shown | **Medium** |
+| "Copied" shown before the clipboard write resolves | **Medium** |
+| Toggle label shows the current state instead of the next action | **Low** |
 
 ## Icon system
 

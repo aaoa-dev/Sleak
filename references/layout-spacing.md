@@ -102,6 +102,25 @@ first. Build hierarchy with **size, weight, contrast, colour, and spacing** (plu
 stands out *is* your hierarchy, if the wrong things pop, or everything reads equally loud, it's
 off. A fast, tool-free audit at any fidelity.
 
+### Labels are a last resort
+
+A column of `Label: value` rows gives every piece the same weight, so nothing leads.
+
+- Drop the label when the value's format already says what it is (an email, a date, a price).
+- Otherwise merge label and value into one phrase: "12 left in stock", not
+  `Stock: 12`.
+- Keep a separate label only where the user scans for the label itself, such as a spec sheet
+  or a settings list.
+
+### Weight the part people scan for
+
+Decide which half of a label/value pair the user is hunting for, and make that half louder.
+
+- **Dashboards and metrics:** users scan for the number. Make the value large and dark; make
+  the label small and muted.
+- **Spec sheets and detail lists:** users scan for the label ("Weight", "Battery"). Keep the
+  label at full text color; set the value at most slightly lighter, never the reverse.
+
 ## Grouping related elements
 Structure comes from **grouping**, not from boxing everything. Four ways to signal that
 elements are related, from strongest to most subtle:
@@ -115,6 +134,10 @@ elements are related, from strongest to most subtle:
    look different (a non-interactive badge shouldn't look like a button).
 4. **Continuity**, align items along a line; the eye follows it as a group. Break the line
    to end a group or highlight one item.
+
+**Headings belong to what follows.** Give a heading more space above than below it. With
+equal space on both sides, the heading floats between two sections and the reader can't tell
+which one it owns. A common ratio is about 2:1 (e.g. 32px above, 12–16px below).
 
 **Prefer spacing over containers.** When proximity + similarity + continuity already group
 things, drop the box, it simplifies the design without losing the grouping.
@@ -175,6 +198,9 @@ to find the next title, value, status, or action, the set has lost its scan path
 | Lines at viewport width inside max-width layout | Inset to `max-width` content column |
 | Card values move when titles wrap | Pin peer values to one end rail; reserve shared rows when needed |
 | Form labels and controls zigzag | Give each role a consistent start/end column |
+| Every fact rendered as `Label: value` | Drop labels the format explains; merge the rest into phrases |
+| Dashboard labels as dark as their numbers | Mute the label; let the value lead |
+| Heading with equal space above and below | More space above than below, so it attaches to its content |
 
 ## Fixes
 

@@ -255,7 +255,8 @@ rely on hue alone to tell them apart:</p>
 <li>Don't make primary and secondary similar weight/contrast; the hierarchy should be obvious
   at a glance and to the colour-blind.</li>
 <li><strong>Try to avoid disabled buttons</strong>, they can look broken and give no path forward; prefer
-  validating on submit and explaining what's needed (see <a href="ux.html">ux.md</a>).</li>
+  validating on submit and explaining what's needed (see <a href="ux.html">ux.md</a>). For controls gated
+  by role, see <a href="#hide-or-disable-by-permission">hide or disable by permission</a>.</li>
 </ul>
       <div class="demo" id="demo-components-weights">
         <div class="demo-inner">
@@ -288,6 +289,85 @@ measured shift in fill/elevation is enough. (Motion between states → <a href="
 <li><strong>Label = action verb + object.</strong> Never "Click here" (users tap/keyboard too) or vague
   "Submit" when "Pay $49" is clearer (see <a href="content-copy.html">content-copy.md</a>).</li>
 </ul>
+<h2>Controls promise what happens next</h2>
+<p>Each control type makes a promise about its behavior. Pick the one whose promise matches what
+the code does.</p>
+<h3>Switch or checkbox</h3>
+<ul>
+<li>A <strong>switch</strong> applies its change immediately. It never waits for a Save button.</li>
+<li>A <strong>checkbox</strong> collects a choice that a Save or Submit applies later.</li>
+<li>Label a switch with the setting it controls ("Email notifications"), not its state
+  ("On"). The switch itself shows the state.</li>
+</ul>
+<h3>Toggle buttons name the next action</h3>
+<p>A button that flips between two states shows the action a press will perform: <strong>Pause</strong> while
+playing, <strong>Play</strong> while paused. Mixing up "current state" and "next action" on the same control
+is a common source of mis-clicks. Expose the state to assistive tech with <code>aria-pressed</code> when the
+label stays the same.</p>
+<h3>An ellipsis means more input follows</h3>
+<p>End a label with "…" when the control opens a dialog that asks for more before anything happens
+("Rename…", "Export…"). Leave it off when the action runs at once ("Duplicate"). The ellipsis
+also fits in-progress labels ("Saving…").</p>
+<h3>Tooltips add, they never carry</h3>
+<ul>
+<li>Never put essential information, an error, or the only label of a control in a tooltip.
+  Touch, keyboard, and magnifier users routinely miss tooltips.</li>
+<li>Open on hover <strong>and</strong> on keyboard focus. Close on Escape.</li>
+<li>Keep the tooltip open while the pointer moves onto it.</li>
+<li>Delay only the first tooltip in a group; neighbors open instantly once one is showing.</li>
+</ul>
+<h3 id="hide-or-disable-by-permission">Hide or disable by permission</h3>
+<ul>
+<li><strong>Hide</strong> a control the user can never use in their role. A permanently disabled button looks
+  broken and adds noise.</li>
+<li><strong>Disable</strong> a control only when the user can make it available. Say why next to it, and how
+  to unlock it ("Ask an admin to enable exports").</li>
+<li>Either way, the server enforces the permission. Hiding a button is not access control.</li>
+</ul>
+<h3>Copy buttons confirm only real success</h3>
+<ul>
+<li>Place the copy button next to the value it copies. Name what it copies in the accessible
+  name ("Copy install command").</li>
+<li>Show "Copied" with a check for ~2 seconds, and only after the clipboard write resolves. A
+  "Copied" shown before the write succeeds lies when the write fails.</li>
+<li>Announce the result to screen readers through a polite live region.</li>
+<li>On failure, show an inline error and keep the value selectable so the user can copy by hand.</li>
+</ul>
+<h3>Audit</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switch that needs a Save button to take effect</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>Essential info or error only in a tooltip</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>Tooltip unreachable by keyboard focus</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>Permanently disabled control with no reason shown</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>"Copied" shown before the clipboard write resolves</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>Toggle label shows the current state instead of the next action</td>
+<td><strong>Low</strong></td>
+</tr>
+</tbody>
+</table></div>
 <h2>Icon system</h2>
 <p>Icons look unified only when the rules are set <strong>before</strong> you draw them. Decide up front and
 apply consistently:</p>

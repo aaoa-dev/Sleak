@@ -126,6 +126,10 @@ Built-in CSS easings are weak. Prefer:
 
 **UI stays under 300ms** unless marketing/explanatory.
 
+**Exits run faster than entrances**, roughly two thirds of the enter duration (e.g. 240ms
+in, 160ms out). The user asked for the element to appear and wants to see it arrive; a
+dismissed element should get out of the way.
+
 ## Step 5, Properties and tools
 
 - Animate **`transform` and `opacity` only** (GPU-friendly). Avoid `width`, `height`, `margin`, `top`, `left`.
@@ -180,8 +184,9 @@ restraint gate, apply them only *after* an animation has earned its place:
   missed. Sudden swaps get overlooked.
 - **Follow-through, barely.** A little spring overshoot adds life, but it should sit **on the
   verge of being perceived**, not a visible bounce. (Reinforces the low-`bounce` rule above.)
-- **Ease-out on enter / gaining attention; ease-in on exit / leaving.** (Matches the easing
-  table above.) ~100ms is the floor for a change to register at all.
+- **Ease-out on enter and on exit.** Some platform guides use ease-in for exits; Sleak does
+  not, because the slow start lands exactly when the user is watching (see the easing table
+  above). Make the exit faster instead. ~100ms is the floor for a change to register at all.
 - **Keep one physical model (consistency).** Motion should obey a single, consistent
   spatial/physical logic, the way type and colour do. Same-function, same-looking elements
   animate the **same** way; a control that springs back where its sibling doesn't (for no

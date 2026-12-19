@@ -25,6 +25,9 @@ Keyboard users must always see where they are.
 - Never `outline: none` without a replacement.
 - Focus ring clears **3:1** against both the component and the page (see [contrast.md](contrast.md)).
 - Prefer `:focus-visible` so pointer users don't get rings but keyboard users do.
+- **Selected is not focused.** Give the selected state (a fill or check) and the focus ring
+  separate looks. When an item is both, show both. Reusing one style for the two leaves keyboard
+  users unable to tell where they are from what they picked.
 
 ### 3. Full keyboard operability
 
@@ -63,6 +66,15 @@ Screen readers navigate by structure.
 
 - `prefers-reduced-motion` honored (see [motion.md](motion.md)).
 - Layout survives 200% zoom and user font-size changes (use `rem`, not fixed `px` type).
+- **Survive forced colors** (Windows high contrast). Forced colors strip backgrounds and
+  box-shadows, so a control drawn only with a fill or a shadow-based focus ring disappears.
+  Give controls a `transparent` border or outline: invisible normally, painted in the system
+  color when forced colors are on.
+
+```css
+.btn { border: 1px solid transparent; }
+.btn:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 3px var(--focus); }
+```
 
 ## Assistive technology & standards
 - **Baseline: WCAG 2.1 level AA.** A good, often legally-required floor. Aim to pass it for

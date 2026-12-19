@@ -43,6 +43,19 @@ One clear visual priority per view. The user should know what to do next without
 
 **Test:** Cover the page with your thumb except one element. If the main task isn't obvious, you have too much accent, or it's on the wrong things.
 
+### When no option should win
+
+The accent marks the task the **product** wants done. When the choice belongs to the
+**user**, give no option the accent.
+
+- Consent and privacy prompts: Accept and Decline share one size, one weight, and one contrast.
+- Cancel, unsubscribe, and downgrade flows: the "keep" option doesn't get the accent while the
+  exit is a grey text link.
+- Decline labels stay neutral ("No thanks"), never guilt copy ("No, I don't like saving money").
+
+Accenting one side of a user's own decision is a dark pattern, not hierarchy. In many
+jurisdictions it also breaks consent law.
+
 ### Opacity variations
 
 Same accent hue at reduced strength is fine **when it supports hierarchy**, not when it spreads color for looks:
@@ -156,7 +169,9 @@ A true achromatic (`hsl(0, 0%, 7%)`, saturation 0) is **not** a clash, it has no
 }
 ```
 
-Dark mode: same rule, elevated surfaces use accent hue with lower `l`, not a unrelated gray scale.
+Dark mode: same rule. Elevated surfaces keep the accent hue and get a **higher** `l` as they
+rise (see [elevation governs luminance](#elevation-governs-luminance)), not an unrelated gray
+scale.
 
 ### OKLCH
 
@@ -254,9 +269,9 @@ Model elevation as steps on one luminance ramp and reuse the same ramp in both m
 ```css
 /* one ramp; each mode slides the same roles along it */
 :root { /* light */
-  --surface-0: hsl(var(--accent-h) 10% 99%);  /* base */
-  --surface-1: hsl(var(--accent-h) 10% 97%);  /* raised card */
-  --surface-2: hsl(var(--accent-h) 10% 95%);  /* menu / modal, closest to user */
+  --surface-0: hsl(var(--accent-h) 12% 96%);  /* base, darkest */
+  --surface-1: hsl(var(--accent-h) 10% 98.5%);/* raised card, lighter */
+  --surface-2: hsl(var(--accent-h) 0% 100%);  /* menu / modal, closest to user */
 }
 :root[data-theme="dark"] { /* slid down the range, elevation still lifts luminance */
   --surface-0: hsl(var(--accent-h) 12% 9%);   /* base, darkest */
@@ -274,6 +289,35 @@ ratio in dark).
 | Slide each role to its dark-mode equivalent | Invert every colour value |
 | Lift luminance with elevation in dark mode | Make raised surfaces darker than the base |
 | Keep relative brightness ranking across modes | Reorder the surface stack between modes |
+
+### Make the browser paint the same theme
+
+A hand-tuned dark palette still looks broken when the browser paints its own parts light.
+
+- **Declare `color-scheme`** in the `<head>`, before any stylesheet, so native selects, date
+  pickers, scrollbars, and the page canvas follow the theme. Without it, a dark page ships white
+  scrollbars and a light date picker.
+- **Resolve the theme before first paint.** Read the saved choice or `prefers-color-scheme` in
+  a small inline script in the `<head>` and set the theme attribute there. Setting it after the
+  app loads flashes the wrong theme on every reload.
+- **Follow the system theme by default.** Add an in-app override only when users need one, and
+  remember it.
+
+```html
+<head>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const t = localStorage.getItem("theme") ??
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = t;
+    document.documentElement.style.colorScheme = t; /* native controls follow an override too */
+  </script>
+  <link rel="stylesheet" href="/app.css">
+</head>
+```
+
+**Audit:** reload in dark mode on a throttled network and look at the first frame. Any light
+flash, or a light native control in dark mode → **Medium**.
 
 ## Common mistakes
 

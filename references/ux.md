@@ -14,7 +14,9 @@ Design for every state and every input method, loading, empty, error, destructiv
 
 A view has more states than "populated."
 
-- **Loading**: skeleton or spinner; don't jump from blank to full.
+- **Loading**: skeleton or spinner; don't jump from blank to full. Delay the loader ~300ms so
+  fast responses show nothing, and once it appears, hold it for at least ~500ms so it never
+  flashes. Store both values as shared tokens, not per-component guesses.
 - **Empty**: explain what goes here and offer the first action, not a bare "No data".
 - **Error**: say what failed and what to do; keep the user's input.
 - **Partial / offline**: degrade gracefully.
@@ -50,7 +52,7 @@ The whole control should be interactive, not just the glyph.
 
 - Input `font-size ≥ 16px` on mobile web (smaller triggers iOS auto-zoom on focus).
 - Correct `type`/`inputmode`/`autocomplete` so the right keyboard and autofill appear.
-- Validate on blur/submit, not on every keystroke; show errors inline next to the field.
+- Validate late, clear early (see [Forms](#forms)); show errors inline next to the field.
 - Support expected shortcuts (e.g. **Cmd/Ctrl+Enter** to submit a textarea).
 
 ### 6. Stable, predictable feedback
@@ -96,9 +98,16 @@ Forms are where UX is won or lost. The concrete rules:
 - **Right input for the choice:** checkboxes for multi-select, radios for one-of-few (≲6–10),
   a select/autocomplete for long lists, a stepper for small numeric changes. Stack options
   vertically to avoid mis-clicks.
-- **Validate on submit, not on every keystroke.** Live per-character errors are jarring.
-  Exceptions where inline *is* right: password-complexity, character-count limits, and
-  username-availability.
+- **Validate late, clear early.** Never flag a field on focus or while the user is still
+  typing it for the first time; early errors punish normal behavior.
+  - Check format rules (email, date, postcode) when the user leaves the field.
+  - Check empty required fields on submit, not on blur. Tabbing through a form must not paint
+    it red.
+  - Once a field shows an error, re-check it on every keystroke and clear the error the moment
+    the value is valid. A stale error after the fix is worse than no error.
+  - Flag at once only input that can never become valid (letters in a digits-only code).
+  - Live guidance is right where the rule isn't obvious: password complexity, character-count
+    limits, and username availability.
 - **Errors:** summary of links at the top (focus the field on click), messages **above** each
   field (the space below gets covered by autofill/keyboards), red **plus an icon**.
 - **Long forms → steps** with a progress indicator, one bounded action per step, and a
